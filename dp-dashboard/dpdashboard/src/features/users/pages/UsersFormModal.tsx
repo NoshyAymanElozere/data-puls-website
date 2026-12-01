@@ -23,6 +23,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ta
 import { resolveMediaUrl } from '@/shared/utils/media-url'
 import { UserSubscriptionsPanel, isUnpaidSubscription } from '../components/UserSubscriptionsPanel'
 import { UserInvoicesPanel } from '../components/UserInvoicesPanel'
+import { UserDocumentsPanel } from '../components/UserDocumentsPanel'
 import { UserFamilyMembersPanel } from '../components/UserFamilyMembersPanel'
 import { UserCategoriesPanel } from '../components/UserCategoriesPanel'
 import type { UserDetail, UserListItem } from '../api/useUsers'
@@ -87,6 +88,7 @@ export function UsersFormModal({
   }, [source, open, reset])
 
   const invoicesCount = source?.invoices_count ?? 0
+  const documentsCount = (source as { documents_count?: number } | null)?.documents_count ?? 0
   const familyMembersCount = source?.family_members_count ?? 0
   const categoriesCount = source?.categories_count ?? 0
   const subscriptionsCount =
@@ -168,7 +170,7 @@ export function UsersFormModal({
 
             {/* Navigation Tabs */}
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid grid-cols-5 w-full h-11 bg-muted/60 p-1 rounded-xl">
+              <TabsList className="grid grid-cols-6 w-full h-11 bg-muted/60 p-1 rounded-xl">
                 {/* 1. Overview Tab */}
                 <TabsTrigger
                   value="overview"
@@ -188,6 +190,20 @@ export function UsersFormModal({
                   {invoicesCount > 0 && (
                     <Badge className="h-4.5 px-1.5 text-[10px] bg-main/15 text-main font-black rounded-md border border-main/20">
                       {invoicesCount}
+                    </Badge>
+                  )}
+                </TabsTrigger>
+
+                {/* Documents Tab */}
+                <TabsTrigger
+                  value="documents"
+                  className="rounded-lg text-xs font-bold gap-1.5 data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-xs transition-all"
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{t('documents')}</span>
+                  {documentsCount > 0 && (
+                    <Badge className="h-4.5 px-1.5 text-[10px] bg-main/15 text-main font-black rounded-md border border-main/20">
+                      {documentsCount}
                     </Badge>
                   )}
                 </TabsTrigger>
@@ -261,6 +277,11 @@ export function UsersFormModal({
               {/* Tab 2: Invoices Content */}
               <TabsContent value="invoices" className="mt-4">
                 <UserInvoicesPanel userId={source.id} />
+              </TabsContent>
+
+              {/* Documents Content */}
+              <TabsContent value="documents" className="mt-4">
+                <UserDocumentsPanel userId={source.id} />
               </TabsContent>
 
               {/* Tab 3: Family Members Content */}
