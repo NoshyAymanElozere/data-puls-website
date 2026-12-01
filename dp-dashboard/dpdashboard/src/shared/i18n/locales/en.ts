@@ -908,6 +908,8 @@ export const en = {
   screenFieldNavBackgroundColor: 'Nav background',
   screenLivePreview: 'Live preview',
   screenNoEditableColors: "This screen doesn't use any of the dashboard colors in the app, so there is nothing to change here.",
+  screenFixedDesign: 'Fixed design',
+  screenFixedDesignHint: "In light mode the app shows its own fixed design here, so this color doesn't apply. You can change it in dark mode.",
 
   // Herz partners & partner sectors
   herzPartners: 'Herz Partners',

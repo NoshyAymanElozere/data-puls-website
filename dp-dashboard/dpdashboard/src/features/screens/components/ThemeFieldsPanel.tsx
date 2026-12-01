@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { RotateCcw } from 'lucide-react'
+import { Palette, RotateCcw } from 'lucide-react'
 import { cn } from '@/shared/utils/utils'
 import type { ScreenThemeValues } from '../api/useScreens'
-import { editableColorFieldsFor } from '../usedColors'
+import { colorAppliesIn, editableColorFieldsFor } from '../usedColors'
 import {
   HEX_COLOR_REGEX,
   THEME_FIELD_LABEL_KEYS,
@@ -37,6 +37,7 @@ function FieldShell({
   disabled,
   error,
   hint,
+  fixedDesign,
   children,
 }: {
   label: string
@@ -44,6 +45,8 @@ function FieldShell({
   showInheritance: boolean
   onReset: () => void
   disabled?: boolean
+  /** The app draws a fixed design here in this mode: the field is read-only with a note. */
+  fixedDesign?: boolean
   error?: string
   hint?: ReactNode
   children: ReactNode
@@ -53,12 +56,23 @@ function FieldShell({
     <div
       className={cn(
         'flex flex-col gap-1.5 rounded-xl border p-3 transition-colors',
-        error ? 'border-rose-400' : showInheritance && !isInherited ? 'border-main/40 bg-main/5' : 'border-border/60'
+        fixedDesign
+          ? 'border-dashed border-border/70 bg-muted/30'
+          : error
+            ? 'border-rose-400'
+            : showInheritance && !isInherited
+              ? 'border-main/40 bg-main/5'
+              : 'border-border/60'
       )}
     >
       <div className="flex items-center justify-between gap-2 min-h-6">
         <label className="text-xs font-bold text-muted-foreground uppercase tracking-wider truncate">{label}</label>
-        {showInheritance &&
+        {fixedDesign ? (
+          <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+            <Palette className="h-3 w-3" />
+            {t('screenFixedDesign')}
+          </span>
+        ) : showInheritance &&
           (isInherited ? (
             <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
               {t('screenInherited')}
@@ -77,8 +91,10 @@ function FieldShell({
             )
           ))}
       </div>
-      {children}
-      {error ? (
+      <div className={cn(fixedDesign && 'opacity-50')}>{children}</div>
+      {fixedDesign ? (
+        <p className="text-[11px] text-muted-foreground">{t('screenFixedDesignHint')}</p>
+      ) : error ? (
         <p className="text-xs text-rose-500 font-semibold">{error}</p>
       ) : hint ? (
         <p className="text-[11px] text-muted-foreground">{hint}</p>
@@ -93,12 +109,14 @@ function ColorField({
   isGlobal,
   globalValue,
   disabled,
+  fixedDesign,
 }: {
   mode: ThemeMode
   field: ThemeColorField
   isGlobal: boolean
   globalValue?: string | null
   disabled?: boolean
+  fixedDesign?: boolean
 }) {
   const { t } = useTranslation()
   const { control } = useFormContext<ScreenFormValues>()
@@ -117,7 +135,8 @@ function ColorField({
             isInherited={isInherited}
             showInheritance={!isGlobal}
             onReset={() => rhf.onChange('')}
-            disabled={disabled}
+            disabled={disabled || fixedDesign}
+            fixedDesign={fixedDesign}
             error={fieldState.error?.message ? t(fieldState.error.message) : undefined}
             hint={
               !isGlobal && globalValue ? (
@@ -146,7 +165,7 @@ function ColorField({
                 <input
                   type="color"
                   value={effective.toLowerCase()}
-                  disabled={disabled}
+                  disabled={disabled || fixedDesign}
                   onChange={(e) => rhf.onChange(e.target.value.toUpperCase())}
                   className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
                   aria-label={t(THEME_FIELD_LABEL_KEYS[field])}
@@ -155,7 +174,7 @@ function ColorField({
               <input
                 type="text"
                 value={value}
-                disabled={disabled}
+                disabled={disabled || fixedDesign}
                 maxLength={7}
                 placeholder={isGlobal ? '#RRGGBB' : globalValue || '#RRGGBB'}
                 onChange={(e) => {
@@ -198,6 +217,7 @@ export function ThemeFieldsPanel({ mode, isGlobal, screenKey, globalValues, disa
           isGlobal={isGlobal}
           globalValue={g[field]}
           disabled={disabled}
+          fixedDesign={!colorAppliesIn(screenKey, field, mode, isGlobal)}
         />
       ))}
     </div>

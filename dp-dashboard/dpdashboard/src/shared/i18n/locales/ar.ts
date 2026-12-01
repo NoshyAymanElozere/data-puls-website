@@ -908,6 +908,8 @@ export const ar = {
   screenFieldNavBackgroundColor: 'خلفية الشريط السفلي',
   screenLivePreview: 'معاينة مباشرة',
   screenNoEditableColors: 'هذه الشاشة لا تستخدم أي لون من ألوان لوحة التحكم في التطبيق، لذلك لا يوجد ما يمكن تغييره هنا.',
+  screenFixedDesign: 'تصميم ثابت',
+  screenFixedDesignHint: 'في الوضع الفاتح يعرض التطبيق تصميماً ثابتاً خاصاً في هذا الجزء، لذلك لا يظهر هذا اللون. يمكنك تعديله من الوضع الداكن.',
 
   // Herz partners & partner sectors
   herzPartners: 'شركاء حرز',

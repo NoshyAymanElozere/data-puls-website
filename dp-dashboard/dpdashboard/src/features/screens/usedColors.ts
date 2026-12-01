@@ -1,4 +1,4 @@
-import { colorFieldsFor, type ThemeColorField } from './constants'
+import { colorFieldsFor, type ThemeColorField, type ThemeMode } from './constants'
 
 /**
  * The colors each app screen really reads (`context.screenColors.*` inside its `ScreenThemeScope`),
@@ -7,6 +7,7 @@ import { colorFieldsFor, type ThemeColorField } from './constants'
  * against the Flutter code; `profile` and `profile_edit` also read the primary color in states the
  * preview doesn't show (the partners pages and the city picker's focused search field).
  * The global theme row shows every field. A screen missing here shows every field too.
+ * Measured again visually per mode (each color set to magenta, rendered preview compared pixel by pixel).
  */
 export const SCREEN_USED_COLOR_FIELDS: Record<string, readonly ThemeColorField[]> = {
   splash: ['background_color', 'text_primary_color'],
@@ -47,9 +48,30 @@ export const SCREEN_USED_COLOR_FIELDS: Record<string, readonly ThemeColorField[]
   terms_conditions: ['background_color', 'card_color', 'border_color', 'text_primary_color', 'text_secondary_color'],
 }
 
-/** The color fields the editor shows for [screenKey], in the usual field order. */
+
+/**
+ * Colors a screen uses in dark mode only. In light mode the app draws its own fixed design there
+ * (the auth artwork covers the background; some subtitles use a fixed light-mode color), so the
+ * editor shows these fields disabled in light mode with a friendly note.
+ */
+export const SCREEN_DARK_ONLY_COLOR_FIELDS: Record<string, readonly ThemeColorField[]> = {
+  splash: ['background_color'],
+  onboarding: ['background_color'],
+  login: ['background_color', 'text_secondary_color'],
+  register: ['background_color'],
+  otp_verification: ['background_color'],
+  forgot_password: ['background_color', 'text_secondary_color'],
+}
+
+/** The color fields the editor shows for [screenKey] (used in at least one mode), in the usual field order. */
 export function editableColorFieldsFor(screenKey: string | undefined, isGlobal: boolean): readonly ThemeColorField[] {
   const all = colorFieldsFor(screenKey)
   const used = screenKey && !isGlobal ? SCREEN_USED_COLOR_FIELDS[screenKey] : undefined
   return used ? all.filter((field) => used.includes(field)) : all
+}
+
+/** Whether [field] shows in the app for [screenKey] in [mode]; false = a fixed design there. */
+export function colorAppliesIn(screenKey: string | undefined, field: ThemeColorField, mode: ThemeMode, isGlobal: boolean): boolean {
+  if (isGlobal || !screenKey || mode === 'dark') return true
+  return !SCREEN_DARK_ONLY_COLOR_FIELDS[screenKey]?.includes(field)
 }
