@@ -906,18 +906,7 @@ export const en = {
   screenFieldHomeIconBackgroundColor: 'Home icon gradient start',
   screenFieldHomeIconBackgroundEndColor: 'Home icon gradient end',
   screenFieldNavBackgroundColor: 'Nav background',
-  screenNewImage: 'New',
-  screenReplaceImage: 'Replace image',
-  screenUndoUpload: 'Undo',
-  screenImageHint: 'PNG or JPG, up to 5MB.',
-  screenScreenshot: 'Screenshot',
   screenLivePreview: 'Live preview',
-  screenPreviewHeadline: 'Your warranties, safe',
-  screenPreviewSubline: '3 warranties expiring soon',
-  screenPreviewCardTitle: 'Washing machine invoice',
-  screenPreviewCardSubtitle: 'Warranty until 12/2027',
-  screenPreviewButton: 'Add invoice',
-  screenPreviewNote: 'Approximate preview using the resolved colors for the selected mode.',
 
   // Herz partners & partner sectors
   herzPartners: 'Herz Partners',

@@ -4,7 +4,7 @@ import type { UseFormSetError } from 'react-hook-form'
 import api, { getErrorMessage, getValidationErrors } from '@/shared/services/axios'
 import i18n from '@/shared/i18n/i18n'
 import type { LaravelPaginatedResponse, SuccessResponse, Translatable } from '@/shared/types/laravel'
-import { appendOptionalFile, createPutFormData } from '@/shared/utils/form-data'
+import { createPutFormData } from '@/shared/utils/form-data'
 import { buildQueryParams } from '@/shared/utils/query-params'
 import type { ScreenFormValues } from '../pages/validationSchema'
 import {
@@ -56,6 +56,8 @@ export interface ScreenListItem {
   has_custom_theme: boolean
   custom_fields_count: number
   texts_count: number
+  /** Every color the app uses for this screen (own value, else global), per mode. */
+  colors?: { light: ScreenThemeValues | []; dark: ScreenThemeValues | [] }
   updated_at?: string
 }
 
@@ -85,7 +87,7 @@ export interface ScreensListFilters {
 }
 
 /**
- * Only the theme and the screenshot are editable. Name, texts and background images
+ * Only the theme colors are editable (the dashboard no longer uploads screenshots). Name, texts and background images
  * are not sent, so the backend keeps their stored values.
  */
 function buildScreenFormData(payload: ScreenFormValues): FormData {
@@ -98,8 +100,6 @@ function buildScreenFormData(payload: ScreenFormValues): FormData {
       formData.append(`theme[${mode}][${field}]`, raw == null ? '' : String(raw).trim())
     }
   }
-
-  appendOptionalFile(formData, 'screenshot', payload.screenshot)
 
   return formData
 }

@@ -34,7 +34,6 @@ export const screenSchema = z
   .object({
     is_global: z.boolean(),
     theme: z.object({ light: themeModeSchema, dark: themeModeSchema }),
-    screenshot: z.any().nullable().optional(),
   })
   .superRefine((values, ctx) => {
     // The global row must define every color.
@@ -82,6 +81,5 @@ export function getInitialValues(screen?: ScreenDetail | null): ScreenFormValues
       light: toModeFormValues(screen?.theme?.light),
       dark: toModeFormValues(screen?.theme?.dark),
     },
-    screenshot: null,
   }
 }

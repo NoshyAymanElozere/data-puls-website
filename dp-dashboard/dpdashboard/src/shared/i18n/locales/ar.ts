@@ -906,18 +906,7 @@ export const ar = {
   screenFieldHomeIconBackgroundColor: 'خلفية زر الرئيسية (بداية التدرج)',
   screenFieldHomeIconBackgroundEndColor: 'خلفية زر الرئيسية (نهاية التدرج)',
   screenFieldNavBackgroundColor: 'خلفية الشريط السفلي',
-  screenNewImage: 'جديدة',
-  screenReplaceImage: 'استبدال الصورة',
-  screenUndoUpload: 'تراجع',
-  screenImageHint: 'PNG أو JPG بحد أقصى 5 ميجابايت.',
-  screenScreenshot: 'لقطة الشاشة',
   screenLivePreview: 'معاينة مباشرة',
-  screenPreviewHeadline: 'ضماناتك في أمان',
-  screenPreviewSubline: '3 ضمانات تنتهي قريباً',
-  screenPreviewCardTitle: 'فاتورة الغسالة',
-  screenPreviewCardSubtitle: 'الضمان حتى 12/2027',
-  screenPreviewButton: 'إضافة فاتورة',
-  screenPreviewNote: 'معاينة تقريبية باستخدام الألوان النهائية للوضع المحدد.',
 
   // Herz partners & partner sectors
   herzPartners: 'شركاء حرز',

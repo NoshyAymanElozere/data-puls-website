@@ -16,9 +16,8 @@ import { hasPermission } from '@/shared/utils/permissions'
 import { getLocalizedValue } from '@/shared/utils/localized-value'
 import { cn } from '@/shared/utils/utils'
 import { useScreen, useUpdateScreen } from '../api/useScreens'
-import { ImageFileField } from '../components/ImageFileField'
-import { PhonePreview } from '../components/PhonePreview'
 import { ThemeFieldsPanel } from '../components/ThemeFieldsPanel'
+import { ScreenPreview } from '../preview/ScreenPreview'
 import { SCREENS_PERMISSIONS, THEME_MODES, type ThemeMode } from '../constants'
 import { ScreensNoPermission } from './ScreensPage'
 import { getInitialValues, normalizeThemeMode, screenSchema, type ScreenFormValues } from './validationSchema'
@@ -61,7 +60,6 @@ export default function ScreenEditPage() {
   const updateMutation = useUpdateScreen(methods.setError)
 
   const [mode, setMode] = useState<ThemeMode>('light')
-  const [previewTab, setPreviewTab] = useState<'screenshot' | 'live'>('screenshot')
 
   useEffect(() => {
     if (screen) methods.reset(getInitialValues(screen))
@@ -97,10 +95,6 @@ export default function ScreenEditPage() {
 
   const isGlobal = screen.type === 'global'
   const screenTitle = getLocalizedValue(screen.name, i18n.language) || screen.key
-  const themeModes = {
-    light: normalizeThemeMode(screen.theme?.light),
-    dark: normalizeThemeMode(screen.theme?.dark),
-  }
   const globalModes = isGlobal
     ? null
     : {
@@ -234,45 +228,18 @@ export default function ScreenEditPage() {
           {/* Side preview */}
           <aside className="lg:sticky lg:top-4 space-y-3">
             <Card className="border-border/60 shadow-sm rounded-2xl bg-card p-4">
-              <div className="mb-3 grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
-                {(['screenshot', 'live'] as const).map((tab) => (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setPreviewTab(tab)}
-                    className={cn(
-                      'rounded-md px-2 py-1 text-xs font-semibold transition-all',
-                      previewTab === tab ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground'
-                    )}
-                  >
-                    {tab === 'screenshot' ? t('screenScreenshot') : t('screenLivePreview')}
-                  </button>
-                ))}
-              </div>
-
-              {previewTab === 'screenshot' ? (
-                <ImageFileField
-                  name="screenshot"
-                  currentUrl={screen.screenshot_url}
-                  disabled={readOnly}
-                  previewClassName={screen.key === 'bottom_navigation' ? 'h-24 w-full' : 'h-[460px] w-full'}
-                  imageClassName="object-contain"
-                />
-              ) : (
-                <PhonePreview
+              <p className="mb-3 text-center text-xs font-semibold text-muted-foreground">{t('screenLivePreview')}</p>
+              <div className="flex justify-center">
+                <ScreenPreview
+                  screenKey={screen.key}
                   mode={mode}
                   isGlobal={isGlobal}
                   globalValues={globalModes ? globalModes[mode] : null}
-                  currentBackgroundUrl={themeModes[mode].background_image}
-                  title={screenTitle}
                 />
-              )}
-
-              {previewTab === 'live' && (
-                <p className="mt-2 text-center text-[11px] font-semibold text-muted-foreground">
-                  {mode === 'light' ? t('screenLightMode') : t('screenDarkMode')}
-                </p>
-              )}
+              </div>
+              <p className="mt-2 text-center text-[11px] font-semibold text-muted-foreground">
+                {mode === 'light' ? t('screenLightMode') : t('screenDarkMode')}
+              </p>
             </Card>
           </aside>
         </div>

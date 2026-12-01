@@ -1,14 +1,39 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, Globe2, ImageOff, Palette, Sparkles, Type } from 'lucide-react'
 import { Badge } from '@/shared/components/badge'
-import { cn } from '@/shared/utils/utils'
 import type { ScreenListItem } from '../api/useScreens'
+import { normalizeThemeMode } from '../pages/validationSchema'
+import { ScreenPreviewView } from '../preview/ScreenPreview'
 
-function Thumbnail({ url, screenKey }: { url: string | null; screenKey: string }) {
+/** True once the element has come near the viewport (stays true), so off-screen previews aren't drawn. */
+function useInView<T extends Element>() {
+  const ref = useRef<T>(null)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || visible) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '200px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [visible])
+  return [ref, visible] as const
+}
+
+/** The card thumbnail: a live copy of the app screen drawn with the screen's current colors (light mode). */
+function Thumbnail({ item }: { item: ScreenListItem }) {
   const { t } = useTranslation()
-  const isWide = screenKey === 'bottom_navigation'
-  if (!url) {
+  const [ref, visible] = useInView<HTMLDivElement>()
+  if (!item.colors) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center text-muted-foreground">
         <ImageOff className="h-6 w-6 mb-1 opacity-50" />
@@ -17,15 +42,21 @@ function Thumbnail({ url, screenKey }: { url: string | null; screenKey: string }
     )
   }
   return (
-    <img
-      src={url}
-      alt=""
-      loading="lazy"
-      className={cn(
-        'h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]',
-        isWide ? 'px-3' : 'py-2'
+    <div
+      ref={ref}
+      className="pointer-events-none flex h-full w-full items-center justify-center transition-transform duration-300 group-hover:scale-[1.03]"
+    >
+      {visible && (
+        <ScreenPreviewView
+          screenKey={item.key}
+          mode="light"
+          isGlobal
+          values={normalizeThemeMode(item.colors.light)}
+          globalValues={null}
+          width={104}
+        />
       )}
-    />
+    </div>
   )
 }
 
@@ -37,7 +68,7 @@ export function ScreenCard({ item }: { item: ScreenListItem }) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm transition-all hover:border-main/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-main"
     >
       <div className="relative h-60 bg-muted/50 border-b border-border/40">
-        <Thumbnail url={item.screenshot_url} screenKey={item.key} />
+        <Thumbnail item={item} />
         {item.has_custom_theme && (
           <span className="absolute top-2 end-2 inline-flex items-center gap-1 rounded-full bg-main px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
             <Sparkles className="h-3 w-3" />
