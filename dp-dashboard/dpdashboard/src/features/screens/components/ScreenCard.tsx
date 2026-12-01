@@ -81,9 +81,6 @@ export function ScreenCard({ item }: { item: ScreenListItem }) {
           <p className="truncate text-sm font-bold text-foreground" title={item.name}>
             {item.name}
           </p>
-          <p className="truncate font-mono text-[11px] text-muted-foreground" dir="ltr">
-            {item.key}
-          </p>
         </div>
         <div className="flex flex-wrap items-center gap-1">
           <Badge variant="info" className="text-[10px] px-2 py-0">
@@ -127,9 +124,6 @@ export function GlobalThemeCard({ item }: { item: ScreenListItem }) {
           </Badge>
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
-          <span className="font-mono" dir="ltr">
-            {item.key}
-          </span>
           <span className="inline-flex items-center gap-1">
             <Palette className="h-3.5 w-3.5" /> {item.custom_fields_count} {t('screenFieldsSet')}
           </span>

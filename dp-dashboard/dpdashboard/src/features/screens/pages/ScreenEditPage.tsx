@@ -164,14 +164,6 @@ export default function ScreenEditPage() {
                 {screen.group && (
                   <Badge variant="outline">{screen.group_label || t(`screenGroup_${screen.group}`)}</Badge>
                 )}
-                <span className="font-mono text-muted-foreground" dir="ltr">
-                  {screen.key}
-                </span>
-                {screen.flutter_file && (
-                  <span className="font-mono text-[11px] text-muted-foreground truncate" dir="ltr" title={screen.flutter_file}>
-                    {screen.flutter_file}
-                  </span>
-                )}
                 {screen.updated_at && (
                   <span className="ms-auto text-muted-foreground">
                     {t('screenUpdatedAt')}: {screen.updated_at}
