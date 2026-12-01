@@ -9,7 +9,8 @@
 #   ssh herz-dashboard 'cd ~/public_html && mv hirz ~/hirz-releases/bad && mv ~/hirz-releases/prev hirz'
 #
 # Overridable: HERZ_DASHBOARD_HOST (ssh alias), HERZ_DASHBOARD_WEB_DIR, VITE_API_URL,
-# SKIP_INSTALL=1 to reuse the local node_modules.
+# SKIP_INSTALL=1 to reuse the local node_modules, FORCE_INSTALL=1 for a clean npm ci
+# (otherwise npm ci only runs when package.json or package-lock.json changed).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -32,8 +33,18 @@ if [ "${ALLOW_DIRTY:-0}" != "1" ] && [ -d ../../.git ]; then
 fi
 
 echo "=== Building (API: $VITE_API_URL) ==="
-if [ "${SKIP_INSTALL:-0}" != "1" ]; then
+# A clean `npm ci` takes ~9 minutes, so only reinstall when the dependencies changed:
+# the hash of package.json + package-lock.json is stamped into node_modules after each install.
+# FORCE_INSTALL=1 always reinstalls; SKIP_INSTALL=1 never does.
+deps_hash="$(cat package.json package-lock.json | git hash-object --stdin)"
+stamp=node_modules/.deploy-deps-hash
+if [ "${SKIP_INSTALL:-0}" = "1" ]; then
+    echo "SKIP_INSTALL=1: using the local node_modules."
+elif [ "${FORCE_INSTALL:-0}" != "1" ] && [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$deps_hash" ]; then
+    echo "Dependencies unchanged since the last install: skipping npm ci."
+else
     npm ci --legacy-peer-deps --no-audit --no-fund
+    echo "$deps_hash" > "$stamp"
 fi
 npm run build
 test -f dist/index.html || { echo "dist/index.html missing, aborting" >&2; exit 1; }
