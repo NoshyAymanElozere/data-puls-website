@@ -887,7 +887,7 @@ export const en = {
   screenBasicInfo: 'Basic information',
   screenAppearance: 'Appearance',
   screenThemeGlobalHint: 'Default theme values for light and dark mode.',
-  screenThemeOverrideHint: 'Leave a field empty to inherit it from the global theme.',
+  screenThemeOverrideHint: 'Only the colors this screen uses in the app are shown. Leave a field empty to inherit it from the global theme.',
   screenLightMode: 'Light',
   screenDarkMode: 'Dark',
   screenInherited: 'Inherited',
@@ -907,6 +907,7 @@ export const en = {
   screenFieldHomeIconBackgroundEndColor: 'Home icon gradient end',
   screenFieldNavBackgroundColor: 'Nav background',
   screenLivePreview: 'Live preview',
+  screenNoEditableColors: "This screen doesn't use any of the dashboard colors in the app, so there is nothing to change here.",
 
   // Herz partners & partner sectors
   herzPartners: 'Herz Partners',

@@ -35,6 +35,8 @@ export interface PreviewContextValue {
   isRtl: boolean
   lang: AppLang
   screenKey: string
+  /** Bottom bar colors when they differ from both [c] and [global] (the bar previewed under another tab). */
+  nav?: PreviewColors
   /** App translation (`assets/translations/*.json` of the Flutter app), `{name}` args replaced. */
   tr: (key: string, args?: Record<string, string | number>) => string
 }

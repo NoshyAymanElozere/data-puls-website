@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next'
 import { RotateCcw } from 'lucide-react'
 import { cn } from '@/shared/utils/utils'
 import type { ScreenThemeValues } from '../api/useScreens'
+import { editableColorFieldsFor } from '../usedColors'
 import {
   HEX_COLOR_REGEX,
-  colorFieldsFor,
   THEME_FIELD_LABEL_KEYS,
   type ThemeColorField,
   type ThemeMode,
@@ -175,11 +175,22 @@ function ColorField({
 }
 
 export function ThemeFieldsPanel({ mode, isGlobal, screenKey, globalValues, disabled }: ThemeFieldsPanelProps) {
+  const { t } = useTranslation()
   const g = globalValues ?? {}
+  // Only the colors this screen really uses in the app; the others would change nothing.
+  const fields = editableColorFieldsFor(screenKey, isGlobal)
+
+  if (fields.length === 0) {
+    return (
+      <p className="rounded-xl border border-dashed border-border/70 p-4 text-sm text-muted-foreground">
+        {t('screenNoEditableColors')}
+      </p>
+    )
+  }
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      {colorFieldsFor(screenKey).map((field) => (
+      {fields.map((field) => (
         <ColorField
           key={`${mode}-${field}`}
           mode={mode}

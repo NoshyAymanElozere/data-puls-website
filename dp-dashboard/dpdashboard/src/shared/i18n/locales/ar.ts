@@ -887,7 +887,7 @@ export const ar = {
   screenBasicInfo: 'المعلومات الأساسية',
   screenAppearance: 'المظهر',
   screenThemeGlobalHint: 'قيم الثيم الافتراضية للوضع الفاتح والداكن.',
-  screenThemeOverrideHint: 'اترك الحقل فارغاً ليتم وراثته من الثيم العام.',
+  screenThemeOverrideHint: 'تظهر فقط الألوان التي تستخدمها هذه الشاشة في التطبيق. اترك الحقل فارغاً ليتم وراثته من الثيم العام.',
   screenLightMode: 'فاتح',
   screenDarkMode: 'داكن',
   screenInherited: 'موروث',
@@ -907,6 +907,7 @@ export const ar = {
   screenFieldHomeIconBackgroundEndColor: 'خلفية زر الرئيسية (نهاية التدرج)',
   screenFieldNavBackgroundColor: 'خلفية الشريط السفلي',
   screenLivePreview: 'معاينة مباشرة',
+  screenNoEditableColors: 'هذه الشاشة لا تستخدم أي لون من ألوان لوحة التحكم في التطبيق، لذلك لا يوجد ما يمكن تغييره هنا.',
 
   // Herz partners & partner sectors
   herzPartners: 'شركاء حرز',

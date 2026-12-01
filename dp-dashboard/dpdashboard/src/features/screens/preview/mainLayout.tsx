@@ -28,8 +28,8 @@ const NAV_LABELS: Record<Exclude<MainTab, 'home'>, string> = {
  * screen's own colors when previewing that screen, else the global colors.
  */
 export function BottomNav({ active }: { active: MainTab }) {
-  const { c, global, screenKey, tr } = usePreview()
-  const colors: PreviewColors = screenKey === 'bottom_navigation' ? c : global
+  const { c, global, nav, screenKey, tr } = usePreview()
+  const colors: PreviewColors = nav ?? (screenKey === 'bottom_navigation' ? c : global)
   const background = colors.navBackground || colors.card
 
   // Home button gradient [start, end] (end missing → solid start). When both are left to the global

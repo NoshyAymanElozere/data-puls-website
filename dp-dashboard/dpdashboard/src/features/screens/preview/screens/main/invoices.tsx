@@ -15,7 +15,7 @@ import {
   Users,
   X,
 } from 'lucide-react'
-import { usePreview } from '../../context'
+import { PreviewProvider, usePreview } from '../../context'
 import { MainTabScreen } from '../../mainLayout'
 import { Fa, SheetOverlay } from '../../shared'
 import { APP, M, ReceiptIcon, Root, rgba, SHADOW_SM, T, useTr1, WarrantyBadge } from './common'
@@ -241,7 +241,8 @@ type LucideIcon = ComponentType<{ style?: CSSProperties }>
 
 /** `invoices_filter_bottom_sheet.dart` over the invoices tab (all filters on their defaults). */
 export function InvoicesFilterPreview() {
-  const { c, isDark, lang, tr } = usePreview()
+  const preview = usePreview()
+  const { c, isDark, lang, tr } = preview
   const tr1 = useTr1()
   const divider = isDark ? APP.borderDark : rgba(APP.borderLight, 0.6)
   const offText = isDark ? '#D2D2D3' : '#291B4E'
@@ -301,8 +302,11 @@ export function InvoicesFilterPreview() {
     <SheetOverlay
       behind={
         // Own stacking context, so the tab's bottom bar stays under the dimmed barrier.
+        // The invoices tab keeps its own theme: draw it with the global colors, not the sheet's.
         <div className="absolute inset-0 isolate">
-          <InvoicesScreen />
+          <PreviewProvider value={{ ...preview, c: preview.global, screenKey: 'invoices' }}>
+            <InvoicesScreen />
+          </PreviewProvider>
         </div>
       }
       background={isDark ? '#1A1130' : '#FCF8ED'}
